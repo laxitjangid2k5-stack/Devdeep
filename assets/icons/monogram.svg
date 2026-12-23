@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="56" stroke="#C8A253" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <circle cx="60" cy="60" r="48" stroke="#C8A253" stroke-width="1.2"/>
+  <path d="M60 8C64 18 72 22 60 32C48 22 56 18 60 8Z" stroke="#C8A253" stroke-width="1.2" fill="#C8A253" fill-opacity="0.15"/>
+  <path d="M60 112C64 102 72 98 60 88C48 98 56 102 60 112Z" stroke="#C8A253" stroke-width="1.2" fill="#C8A253" fill-opacity="0.15"/>
+  <path d="M8 60C18 56 22 48 32 60C22 72 18 64 8 60Z" stroke="#C8A253" stroke-width="1.2" fill="#C8A253" fill-opacity="0.15"/>
+  <path d="M112 60C102 56 98 48 88 60C98 72 102 64 112 60Z" stroke="#C8A253" stroke-width="1.2" fill="#C8A253" fill-opacity="0.15"/>
+  <text x="60" y="66" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="600" fill="#C8A253" letter-spacing="2">D &amp; D</text>
+</svg>

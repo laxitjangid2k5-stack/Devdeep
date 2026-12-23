@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deepika &amp; Dewanshu — Royal Wedding Invitation | 25 January 2027</title>
+  <meta name="description" content="Together with their families, Deepika and Dewanshu cordially invite you to celebrate their wedding on 24–25 January 2027 at Govindam Garden, Jodhpur.">
+  <meta property="og:title" content="Deepika &amp; Dewanshu — Royal Wedding Invitation">
+  <meta property="og:description" content="24–25 January 2027 • Govindam Garden, Jodhpur. Tap to open your royal invitation.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/hero-couple.jpg">
+  <meta name="theme-color" content="#5A1321">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Noto Serif Devanagari, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <!-- Main Script -->
+  <script src="js/script.js" defer></script>
+</head>
+<body class="envelope-locked">
+
+  <!-- Optional custom MP3 audio (see WEDDING_CONFIG.musicSrc in js/script.js) -->
+  <audio id="wedding-audio" loop preload="none"></audio>
+
+  <!-- Scroll Progress Gold Hairline -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       OPENING EXPERIENCE: ROYAL PALACE DOORS & GOLDEN MANDALA PRELOADER
+       ===================================================================== -->
+  <div id="envelope-overlay" class="preloader-overlay" aria-modal="true" role="dialog" aria-label="Baradwa Family Royal Welcome">
+    <!-- Left & Right Carved Palace Doors -->
+    <div id="door-left" class="palace-door palace-door--left" aria-hidden="true">
+      <div class="door-frame">
+        <svg class="door-arch-svg" viewBox="0 0 300 600" preserveAspectRatio="none">
+          <path d="M36 564 V150 C36 86 92 44 150 44 C208 44 264 86 264 150 V564 Z" fill="none" stroke="rgba(230,207,150,0.42)" stroke-width="1.5"/>
+          <path d="M54 546 V160 C54 108 102 68 150 68 C198 68 246 108 246 160 V546 Z" fill="none" stroke="rgba(230,207,150,0.22)" stroke-width="1"/>
+          <circle cx="150" cy="30" r="5" fill="rgba(230,207,150,0.55)"/>
+        </svg>
+      </div>
+    </div>
+
+    <div id="door-right" class="palace-door palace-door--right" aria-hidden="true">
+      <div class="door-frame">
+        <svg class="door-arch-svg" viewBox="0 0 300 600" preserveAspectRatio="none">
+          <path d="M36 564 V150 C36 86 92 44 150 44 C208 44 264 86 264 150 V564 Z" fill="none" stroke="rgba(230,207,150,0.42)" stroke-width="1.5"/>
+          <path d="M54 546 V160 C54 108 102 68 150 68 C198 68 246 108 246 160 V546 Z" fill="none" stroke="rgba(230,207,150,0.22)" stroke-width="1"/>
+          <circle cx="150" cy="30" r="5" fill="rgba(230,207,150,0.55)"/>
+        </svg>
+      </div>
+    </div>
+
+    <canvas id="envelope-particles" class="envelope-particles" aria-hidden="true"></canvas>
+    <div id="preloader-flash" class="preloader-flash" aria-hidden="true"></div>
+
+    <!-- Corner Mandalas -->
+    <img src="assets/icons/mandala.svg" alt="" class="env-corner env-corner--tl" aria-hidden="true">
+    <img src="assets/icons/mandala.svg" alt="" class="env-corner env-corner--br" aria-hidden="true">
+
+    <!-- Center Royal Welcome Medallion & Crest -->
+    <div id="preloader-stage" class="preloader-stage">
+      <div class="crest-mandala-wrap" id="wedding-envelope" role="button" tabindex="0" aria-label="Enter royal wedding celebration">
+        <img src="assets/icons/mandala.svg" alt="" class="crest-outer-mandala" aria-hidden="true">
+        <svg class="crest-orbital-ring" viewBox="0 0 360 360" aria-hidden="true">
+          <circle cx="180" cy="180" r="168" fill="none" stroke="rgba(230,207,150,0.55)" stroke-width="1" stroke-dasharray="4 6"/>
+          <circle cx="180" cy="180" r="154" fill="none" stroke="rgba(200,162,83,0.4)" stroke-width="1"/>
+          <circle cx="180" cy="12" r="4" fill="#E6CF96"/>
+          <circle cx="180" cy="348" r="4" fill="#E6CF96"/>
+          <circle cx="12" cy="180" r="4" fill="#E6CF96"/>
+          <circle cx="348" cy="180" r="4" fill="#E6CF96"/>
+        </svg>
+
+        <div class="royal-medallion">
+          <div class="medallion-halo" aria-hidden="true"></div>
+          <p class="medallion-hindi" lang="hi">॥ श्री गणेशाय नमः ॥</p>
+          <img src="assets/icons/lotus.svg" alt="" class="medallion-lotus" aria-hidden="true">
+          <span class="medallion-kicker">Warmest Welcome</span>
+          <h2 class="medallion-family">Baradwa Family</h2>
+          <p class="medallion-sub">Cordially Welcomes You to Jodhpur</p>
+          <span class="medallion-date">24 – 25 January 2027</span>
+        </div>
+      </div>
+
+      <div class="envelope-actions">
+        <button id="open-envelope-btn" class="royal-btn royal-btn--gold royal-btn--enter" type="button">
+          <span>Enter Celebration</span>
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+        </button>
+        <button id="skip-intro-btn" class="env-skip-link" type="button">Enter without music</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       PERSISTENT FLOATING NAVIGATION & PAGE RAIL
+       ===================================================================== -->
+  <header id="main-header" class="main-header" aria-label="Primary Navigation">
+    <nav class="royal-nav">
+      <a href="#page-cover" class="nav-monogram" aria-label="Back to cover page">
+        <span class="nav-monogram-text">D &amp; D</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#page-cover">Cover</a></li>
+        <li><a href="#page-vinayak">Vinayak Ji</a></li>
+        <li><a href="#page-gritpan">Gritpan</a></li>
+        <li><a href="#page-haldi">Haldi</a></li>
+        <li><a href="#page-mayra">Mayra</a></li>
+        <li><a href="#page-sangeet">Sangeet</a></li>
+        <li><a href="#page-barat">Barat Swagat</a></li>
+        <li><a href="#page-venue" class="nav-rsvp-pill">Venue</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button id="music-toggle" class="music-toggle" type="button" aria-label="Toggle ambient wedding music" aria-pressed="false" title="Toggle Music">
+          <span class="music-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="music-label">Music</span>
+        </button>
+
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+      <ul>
+        <li><a href="#page-cover">01 • Cover</a></li>
+        <li><a href="#page-vinayak">02 • Vinayak Ji</a></li>
+        <li><a href="#page-gritpan">03 • Gritpan</a></li>
+        <li><a href="#page-haldi">04 • Haldi</a></li>
+        <li><a href="#page-mayra">05 • Mayra</a></li>
+        <li><a href="#page-sangeet">06 • Sangeet</a></li>
+        <li><a href="#page-barat">07 • Barat Swagat</a></li>
+        <li><a href="#page-venue">08 • Govindam Garden</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Floating Right-Side Page Indicator Rail -->
+  <aside class="page-rail" id="page-rail" aria-label="Invitation pages">
+    <a href="#page-cover" class="rail-dot is-active" data-page="page-cover" title="Page 1: Deepika & Dewanshu"><span>01</span></a>
+    <a href="#page-vinayak" class="rail-dot" data-page="page-vinayak" title="Page 2: Vinayak Ji"><span>02</span></a>
+    <a href="#page-gritpan" class="rail-dot" data-page="page-gritpan" title="Page 3: Gritpan"><span>03</span></a>
+    <a href="#page-haldi" class="rail-dot" data-page="page-haldi" title="Page 4: Haldi"><span>04</span></a>
+    <a href="#page-mayra" class="rail-dot" data-page="page-mayra" title="Page 5: Mayra"><span>05</span></a>
+    <a href="#page-sangeet" class="rail-dot" data-page="page-sangeet" title="Page 6: Sangeet"><span>06</span></a>
+    <a href="#page-barat" class="rail-dot" data-page="page-barat" title="Page 7: Barat Swagat"><span>07</span></a>
+    <a href="#page-venue" class="rail-dot" data-page="page-venue" title="Page 8: Venue & Blessings"><span>08</span></a>
+  </aside>
+
+  <main id="main-content" class="pages-book">
+
+    <!-- =====================================================================
+         PAGE 1: GENERIC COVER PAGE (BRIDE, GROOM & WEDDING DATE)
+         ===================================================================== -->
+    <section id="page-cover" class="invitation-page hero-section" data-page-num="01">
+      <canvas id="gold-dust-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+      <canvas id="petals-canvas" class="ambient-canvas ambient-canvas--petals" aria-hidden="true"></canvas>
+
+      <svg class="hero-jharokha-frame" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+        <path class="draw-ornament" d="M60 880 V240 C60 120 180 60 320 60 H1120 C1260 60 1380 120 1380 240 V880" fill="none" stroke="rgba(200,162,83,0.35)" stroke-width="1.5"/>
+        <path class="draw-ornament" d="M84 880 V255 C84 145 192 84 328 84 H1112 C1248 84 1356 145 1356 255 V880" fill="none" stroke="rgba(200,162,83,0.22)" stroke-width="1"/>
+      </svg>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-invocation hero-reveal">
+            <img src="assets/icons/kalash.svg" alt="" class="hero-kalash-icon" aria-hidden="true">
+            <span lang="hi">॥ शुभ विवाह ॥</span>
+          </div>
+
+          <p class="hero-families hero-reveal">Together with their families</p>
+
+          <h1 class="hero-title hero-reveal">
+            <span class="name-bride">Deepika</span>
+            <span class="name-amp">&amp;</span>
+            <span class="name-groom">Dewanshu</span>
+          </h1>
+
+          <p class="hero-hindi-names hero-reveal" lang="hi">दीपिका संग देवांशु</p>
+
+          <div class="hero-divider hero-reveal" aria-hidden="true">
+            <span></span>
+            <img src="assets/icons/lotus.svg" alt="" class="divider-lotus">
+            <span></span>
+          </div>
+
+          <div class="hero-meta hero-reveal">
+            <p class="hero-date">24th &amp; 25th January 2027</p>
+            <p class="hero-location">Govindam Garden &nbsp;•&nbsp; Jodhpur, Rajasthan</p>
+          </div>
+
+          <!-- Compact Live Countdown Strip -->
+          <div id="countdown-grid" class="cover-countdown hero-reveal" role="timer" aria-live="polite">
+            <div class="mini-count"><span id="cd-days">00</span><small>Days</small></div>
+            <div class="mini-count"><span id="cd-hours">00</span><small>Hrs</small></div>
+            <div class="mini-count"><span id="cd-minutes">00</span><small>Min</small></div>
+            <div class="mini-count"><span id="cd-seconds">00</span><small>Sec</small></div>
+          </div>
+          <div id="countdown-celebration" class="cover-celebration hero-reveal" hidden>
+            <span>॥ शुभ विवाह ॥ Today We Celebrate Forever!</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-arch-frame" data-parallax="0.1">
+            <img src="assets/images/hero-couple.jpg" alt="Deepika and Dewanshu beneath a carved Rajasthani palace archway" class="hero-couple-img">
+            <div class="arch-floral-tag">
+              <span>25 • 01 • 2027</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#page-vinayak" class="scroll-cue" aria-label="Turn to Function 1: Vinayak Ji">
+        <span>Turn to Functions</span>
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- =====================================================================
+         PAGE 2: FUNCTION 1 — VINAYAK JI (24 JAN 2027 • 11:00 AM)
+         ===================================================================== -->
+    <section id="page-vinayak" class="invitation-page event-band event-band--ganesh" data-page-num="02">
+      <canvas id="vinayak-particles" class="ambient-canvas" aria-hidden="true"></canvas>
+      <img src="assets/icons/mandala.svg" alt="" class="band-watermark band-watermark--tr" aria-hidden="true">
+
+      <div class="container">
+        <div class="page-sheet page-sheet--temple">
+          <div class="sheet-corner sheet-corner--tl" aria-hidden="true"></div>
+          <div class="sheet-corner sheet-corner--tr" aria-hidden="true"></div>
+          <div class="sheet-corner sheet-corner--bl" aria-hidden="true"></div>
+          <div class="sheet-corner sheet-corner--br" aria-hidden="true"></div>
+
+          <svg class="imperial-toran" viewBox="0 0 600 44" aria-hidden="true">
+            <path d="M10 6 Q150 40 300 10 Q450 40 590 6" fill="none" stroke="rgba(230,207,150,0.62)" stroke-width="1.5"/>
+            <circle cx="150" cy="24" r="4" fill="#E6CF96"/>
+            <circle cx="300" cy="12" r="5.5" fill="#E6CF96"/>
+            <circle cx="450" cy="24" r="4" fill="#E6CF96"/>
+          </svg>
+
+          <div class="page-header-meta">
+            <span class="page-number">Page 02 &nbsp;•&nbsp; Function I</span>
+            <span class="event-hindi-badge" lang="hi">॥ श्री गणेशाय नमः ॥</span>
+          </div>
+
+          <div class="event-layout event-layout--split">
+            <div class="event-media event-anim-clip">
+              <div class="arch-photo-frame arch-photo-frame--temple">
+                <img src="assets/images/event-vinayak.jpg" alt="Carved brass and sandstone Lord Ganesha shrine adorned with marigold garlands and glowing diyas">
+                <span class="photo-crest-pill">24 Jan • 11:00 AM</span>
+              </div>
+            </div>
+
+            <div class="event-content event-anim-slide-right">
+              <span class="event-badge">Auspicious Invocation</span>
+              <h2 class="event-title">Vinayak Ji</h2>
+              <p class="event-hindi" lang="hi">विनायक स्थापना एवं पूजा</p>
+
+              <div class="content-ornament" aria-hidden="true">
+                <span></span><img src="assets/icons/ganesh.svg" alt=""><span></span>
+              </div>
+
+              <div class="event-details-cards">
+                <div class="detail-tile">
+                  <div class="detail-icon"><i data-lucide="calendar" aria-hidden="true"></i></div>
+                  <div class="detail-text"><small>Date</small><strong>24 Jan 2027</strong></div>
+                </div>
+                <div class="detail-tile">
+                  <div class="detail-icon"><i data-lucide="clock" aria-hidden="true"></i></div>
+                  <div class="detail-text"><small>Time</small><strong>11:00 AM</strong></div>
+                </div>
+                <div class="detail-tile detail-tile--wide">
+                  <div class="detail-icon"><i data-lucide="map-pin" aria-hidden="true"></i></div>
+                  <div class="detail-text"><small>Venue</small><strong>Govindam Garden, Jodhpur</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PAGE 3: FUNCTION 2 — GRITPAN (24 JAN 2027 • 10:00 AM)
+         ===================================================================== -->
+    <section id="page-gritpan" class="invitation-page event-band event-band--gritpan" data-page-num="03">
+      <canvas id="gritpan-particles" class="ambient-canvas" aria-hidden="true"></canvas>
+      <img src="assets/icons/mandala.svg" alt="" class="band-watermark band-watermark--bl" aria-hidden="true">
+
+      <div class="container">
+        <div class="page-sheet page-sheet--sandalwood">
+          <div class="sheet-corner sheet-corner--tl" aria-hidden="true"></div>
+          <div class="sheet-corner sheet-corner--tr" aria-hidden="true"></div>
+          <div class="sheet-corner sheet-corner--bl" aria-hidden="true"></div>
+          <div class="sheet-corner sheet-corner--br" aria-hidden="true"></div>
+
+          <svg class="imperial-toran" viewBox="0 0 600 44" aria-hidden="true">
+            <path d="M10 6 Q150 40 300 10 Q450 40 590 6" fill="none" stroke="rgba(230,207,150,0.58)" stroke-width="1.5"/>
+            <circle cx="150" cy="24" r="4" fill="#E6CF96"/>
+            <circle cx="300" cy="12" r="5.5" fill="#E6CF96"/>
+            <circle cx="450" cy="24" r="4" fill="#E6CF96"/>
+          </svg>
+
+          <div class="page-header-meta">
+            <span class="page-number">Page 03 &nbsp;•&nbsp; Function II</span>
+            <span class="event-hindi-badge" lang="hi">॥ मांगलिक रस्म ॥</span>
+          </div>
+
+          <div class="event-layout event-layout--split event-layout--reverse">
+            <div class="event-media event-anim-clip">
+              <div class="arch-photo-frame arch-photo-frame--sandalwood">
+                <img src="assets/images/event-gritpan.jpg" alt="Hammered brass puja thali with sacred diya, kalash, saffron ghee, and mogra jasmine">
+                <span class="photo-crest-pill">24 Jan • 10:00 AM</span>
+              </div>
+            </div>
+
+            <div class="event-content event-anim-slide-left">
+              <span class="event-badge">Sacred Morning Ritual</span>
+              <h2 class="event-title">Gritpan</h2>
+              <p class="event-hindi" lang="hi">घृतपान समारोह</p>
+
+              <div class="content-ornament" aria-hidden="true">
+                <span></span><img src="assets/icons/diya.svg" alt=""><span></span>
+              </div>
+
+              <div class="event-details-cards">
+                <div class="detail-tile">
+                  <div class="detail-icon"><i data-lucide="calendar" aria-hidden="true"></i></div>
+                  <div class="detail-text"><small>Date</small><strong>24 Jan 2027</strong></div>
+                </div>
+                <div class="detail-tile">
+                  <div class="detail-icon"><i data-lucide="clock" aria-hidden="true"></i></div>
+                  <div class="detail-text"><small>Time</small><strong>10:00 AM</strong></div>
+                </div>
+                <div class="detail-tile detail-tile--wide">
+                  <div class="detail-icon"><i data-lucide="map-pin" aria-hidden="true"></i></div>
+                  <div class="detail-text"><small>Venue</small><strong>Govindam Garden, Jodhpur</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PAGE 4: FUNCTION 3 — HALDI (24 JAN 2027 • 12:30 PM)
+         ===================================================================== -->
+    <section id="page-haldi" class="invitation-page event-band event-band--haldi" data-page-num="04">
+      <canvas id="haldi-petals-canvas" class="ambient-canvas ambient-canvas--petals" aria-hidden="true"></canvas>
+      <img src="assets/icons/mandala.svg" alt="" class="band-watermark band-watermark--tr" aria-hidden="true">
+
+      <div class="container">
+        <div class="page-sheet page-sheet--marigold">
+          <div class="sheet-corner sheet-corner--tl" aria-hidden="true"></div>
+          <div class="sheet-corner sheet-corner--tr" aria-hidden="true"></div>
+          <div class="sheet-corner sheet-corner--bl" aria-hidden="true"></div>
+          <div class="sheet-corner sheet-corner--br" aria-hidden="true"></div>
+
+          <!-- Marigold Garland Toran SVG -->
+          <svg class="imperial-toran" viewBox="0 0 600 44" aria-hidden="true">
+            <path d="M10 6 Q150 40 300 10 Q450 40 590 6" fill="none" stroke="rgba(168,106,18,0.58)" stroke-width="1.6"/>
+            <circle cx="90" cy="22" r="4.5" fill="#D98A16"/>
+            <circle cx="150" cy="25" r="5.5" fill="#B85C0B"/>
+            <circle cx="215" cy="20" r="4.5" fill="#D98A16"/>
+            <circle cx="300" cy="12" r="6.5" fill="#B85C0B"/>
+            <circle cx="385" cy="20" r="4.5" fill="#D98A16"/>
+            <circle cx="450" cy="25" r="5.5" fill="#B85C0B"/>
+            <circle cx="510" cy="22" r="4.5" fill="#D98A16"/>
+          </svg>
+
+          <div class="page-header-meta">
+            <span class="page-number">Page 04 &nbsp;•&nbsp; Function III</span>
+            <span class="event-hindi-badge" lang="hi">॥ हल्दी उत्सव ॥</span>
+          </div>
+
+          <div class="event-layout event-layout--split">
+            <div class="event-media event-anim-clip">
+              <div class="arch-photo-frame arch-photo-frame--marigold">
+                <img src="assets/images/event-haldi.jpg" alt="Brass urli filled with marigold blossoms and turmeric for Haldi">
+                <span class="photo-crest-pill">24 Jan • 12:30 PM</span>
+              </div>
+            </div>
+
+            <div class="event-content event-anim-slide-right">
+              <span class="event-badge">Golden Noon Celebration</span>
+              <h2 class="event-title">Haldi</h2>
+              <p class="event-hindi" lang="hi">हल्दी की रस्म एवं फूलों की होली</p>
+
+              <div class="content-ornament" aria-hidden="true">
+                <span></span><img src="assets/icons/lotus.svg" alt=""><span></span>
+              </div>
+
+              <div class="event-details-cards">
+                <div class="detail-tile">
+                  <div class="detail-icon"><i data-lucide="calendar" aria-hidden="true"></i></div>
+                  <div class="detail-text"><small>Date</small><strong>24 Jan 2027</strong></div>
+                </div>
+                <div class="detail-tile">
+                  <div class="detail-icon"><i data-lucide="clock" aria-hidden="true"></i></div>
+                  <div class="detail-text"><small>Time</small><strong>12:30 PM</strong></div>
+                </div>
+                <div class="detail-tile detail-tile--wide">
+                  <div class="detail-icon"><i data-lucide="map-pin" aria-hidden="true"></i></div>
+                  <div class="detail-text"><small>Venue</small><strong>Govindam Garden, Jodhpur</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PAGE 5: FUNCTION 4 — MAYRA (24 JAN 2027 • 3:00 PM)
+         ===================================================================== -->
+    <section id="page-mayra" class="invitation-page event-band event-band--mayra" data-page-num="05">
+      <canvas id="mayra-particles" class="ambient-canvas" aria-hidden="true"></canvas>
+      <img src="assets/icons/mandala.svg" alt="" class="band-watermark band-watermark--bl" aria-hidden="true">
+
+      <div class="container">
+        <div class="page-sheet page-sheet--rose">
+          <div class="sheet-corner sheet-corner--tl" aria-hidden="true"></div>
+          <div class="sheet-corner sheet-corner--tr" aria-hidden="true"></div>
+          <div class="sheet-corner sheet-corner--bl" aria-hidden="true"></div>
+          <div class="sheet-corner sheet-corner--br" aria-hidden="true"></div>
+
+          <svg class="imperial-toran" viewBox="0 0 600 44" aria-hidden="true">
+            <path d="M10 6 Q150 40 300 10 Q450 40 590 6" fill="none" stroke="rgba(230,207,150,0.6)" stroke-width="1.5"/>
+            <circle cx="150" cy="24" r="4" fill="#F2CED4"/>
+            <circle cx="300" cy="12" r="5.5" fill="#E6CF96"/>
+            <circle cx="450" cy="24" r="4" fill="#F2CED4"/>
+          </svg>
+
+          <div class="page-header-meta">
+            <span class="page-number">Page 05 &nbsp;•&nbsp; Function IV</span>
+            <span class="event-hindi-badge" lang="hi">॥ मायरा (भात) ॥</span>
+          </div>
+
+          <div class="event-layout event-layout--split event-layout--reverse">
+            <div class="event-media event-anim-clip">
+              <div class="arch-photo-frame arch-photo-frame--rose">
+                <img src="assets/images/event-mayra.jpg" alt="Ornate silver and gold Rajasthani Mayra ceremonial platters with Bandhani silk, kundan bangles, and jasmine garlands">
+                <span class="photo-crest-pill">24 Jan • 03:00 PM</span>
+              </div>
+            </div>
+
+            <div class="event-content event-anim-slide-left">
+              <span class="event-badge">Maternal Blessings &amp; Welcome</span>
+              <h2 class="event-title">Mayra</h2>
+              <p class="event-hindi" lang="hi">मायरा उत्सव एवं पारिवारिक मिलन</p>
+
+              <div class="content-ornament" aria-hidden="true">
+                <span></span><img src="assets/icons/kalash.svg" alt=""><span></span>
+              </div>
+
+              <div class="event-details-cards">
+                <div class="detail-tile">
+                  <div class="detail-icon"><i data-lucide="calendar" aria-hidden="true"></i></div>
+                  <div class="detail-text"><small>Date</small><strong>24 Jan 2027</strong></div>
+                </div>
+                <div class="detail-tile">
+                  <div class="detail-icon"><i data-lucide="clock" aria-hidden="true"></i></div>
+                  <div class="detail-text"><small>Time</small><strong>03:00 PM</strong></div>
+                </div>
+                <div class="detail-tile detail-tile--wide">
+                  <div class="detail-icon"><i data-lucide="map-pin" aria-hidden="true"></i></div>
+                  <div class="detail-text"><small>Venue</small><strong>Govindam Garden, Jodhpur</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PAGE 6: FUNCTION 5 — SANGEET (24 JAN 2027 • 7:00 PM)
+         ===================================================================== -->
+    <section id="page-sangeet" class="invitation-page event-band event-band--sangeet" data-page-num="06">
+      <canvas id="sangeet-particles" class="ambient-canvas" aria-hidden="true"></canvas>
+      <div class="sangeet-lantern-glow" aria-hidden="true"></div>
+
+      <!-- Swaying Golden Brass Lanterns SVG -->
+      <svg class="hanging-lanterns" viewBox="0 0 360 110" aria-hidden="true">
+        <g class="lantern-sway">
+          <line x1="65" y1="0" x2="65" y2="34" stroke="#E6CF96" stroke-width="1.2"/>
+          <path d="M52 34 L78 34 L84 62 L65 82 L46 62 Z" fill="rgba(230,207,150,0.18)" stroke="#E6CF96" stroke-width="1.3"/>
+          <circle cx="65" cy="56" r="5" fill="#F6DC93"/>
+        </g>
+        <g class="lantern-sway lantern-sway--delay">
+          <line x1="180" y1="0" x2="180" y2="22" stroke="#E6CF96" stroke-width="1.2"/>
+          <path d="M164 22 L196 22 L204 58 L180 84 L156 58 Z" fill="rgba(230,207,150,0.22)" stroke="#E6CF96" stroke-width="1.4"/>
+          <circle cx="180" cy="50" r="6" fill="#F6DC93"/>
+        </g>
+        <g class="lantern-sway">
+          <line x1="295" y1="0" x2="295" y2="38" stroke="#E6CF96" stroke-width="1.2"/>
+          <path d="M283 38 L307 38 L313 64 L295 82 L277 64 Z" fill="rgba(230,207,150,0.18)" stroke="#E6CF96" stroke-width="1.3"/>
+          <circle cx="295" cy="58" r="5" fill="#F6DC93"/>
+        </g>
+      </svg>
+
+      <div class="container">
+        <div class="page-sheet page-sheet--nocturne">
+          <div class="sheet-corner sheet-corner--tl" aria-hidden="true"></div>
+          <div class="sheet-corner sheet-corner--tr" aria-hidden="true"></div>
+          <div class="sheet-corner sheet-corner--bl" aria-hidden="true"></div>
+          <div class="sheet-corner sheet-corner--br" aria-hidden="true"></div>
+
+          <div class="page-header-meta">
+            <span class="page-number">Page 06 &nbsp;•&nbsp; Function V</span>
+            <span class="event-hindi-badge" lang="hi">॥ संगीत संध्या ॥</span>
+          </div>
+
+          <div class="event-layout event-layout--split">
+            <div class="event-media event-anim-clip">
+              <div class="arch-photo-frame arch-photo-frame--nocturne">
+                <img src="assets/images/event-sangeet.jpg" alt="Candlelit Rajasthani courtyard illuminated with brass lanterns for Sangeet">
+                <span class="photo-crest-pill">24 Jan • 07:00 PM</span>
+              </div>
+            </div>
+
+            <div class="event-content event-anim-slide-right">
+              <span class="event-badge">Starlit Evening of Music &amp; Dance</span>
+              <h2 class="event-title">Sangeet</h2>
+              <p class="event-hindi" lang="hi">संगीत एवं नृत्य संध्या</p>
+
+              <div class="content-ornament" aria-hidden="true">
+                <span></span><img src="assets/icons/diya.svg" alt=""><span></span>
+              </div>
+
+              <div class="event-details-cards">
+                <div class="detail-tile">
+                  <div class="detail-icon"><i data-lucide="calendar" aria-hidden="true"></i></div>
+                  <div class="detail-text"><small>Date</small><strong>24 Jan 2027</strong></div>
+                </div>
+                <div class="detail-tile">
+                  <div class="detail-icon"><i data-lucide="clock" aria-hidden="true"></i></div>
+                  <div class="detail-text"><small>Time</small><strong>07:00 PM</strong></div>
+                </div>
+                <div class="detail-tile detail-tile--wide">
+                  <div class="detail-icon"><i data-lucide="map-pin" aria-hidden="true"></i></div>
+                  <div class="detail-text"><small>Venue</small><strong>Govindam Garden, Jodhpur</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PAGE 7: FUNCTION 6 — BARAT SWAGAT (25 JAN 2027 • 6:00 PM)
+         ===================================================================== -->
+    <section id="page-barat" class="invitation-page event-band event-band--wedding" data-page-num="07">
+      <canvas id="barat-particles" class="ambient-canvas" aria-hidden="true"></canvas>
+      <img src="assets/icons/mandala.svg" alt="" class="band-watermark band-watermark--tr" aria-hidden="true">
+
+      <div class="container">
+        <div class="page-sheet page-sheet--imperial">
+          <div class="sheet-corner sheet-corner--tl" aria-hidden="true"></div>
+          <div class="sheet-corner sheet-corner--tr" aria-hidden="true"></div>
+          <div class="sheet-corner sheet-corner--bl" aria-hidden="true"></div>
+          <div class="sheet-corner sheet-corner--br" aria-hidden="true"></div>
+
+          <!-- Royal Toran Garland SVG Header -->
+          <svg class="imperial-toran" viewBox="0 0 600 44" aria-hidden="true">
+            <path d="M10 6 Q150 40 300 10 Q450 40 590 6" fill="none" stroke="rgba(230,207,150,0.6)" stroke-width="1.5"/>
+            <circle cx="150" cy="24" r="4" fill="#E6CF96"/>
+            <circle cx="300" cy="12" r="5.5" fill="#E6CF96"/>
+            <circle cx="450" cy="24" r="4" fill="#E6CF96"/>
+          </svg>
+
+          <div class="page-header-meta">
+            <span class="page-number">Page 07 &nbsp;•&nbsp; Function VI</span>
+            <span class="event-hindi-badge" lang="hi">॥ शुभ विवाह ॥</span>
+          </div>
+
+          <div class="event-layout event-layout--split event-layout--reverse">
+            <div class="event-media event-anim-clip">
+              <div class="arch-photo-frame arch-photo-frame--imperial">
+                <img src="assets/images/event-wedding.jpg" alt="Royal floral wedding mandap glowing at dusk">
+                <span class="photo-crest-pill">25 Jan • 06:00 PM</span>
+              </div>
+            </div>
+
+            <div class="event-content event-anim-slide-left">
+              <span class="event-badge">The Grand Royal Welcome</span>
+              <h2 class="event-title">Barat Swagat</h2>
+              <p class="event-hindi" lang="hi">बारात स्वागत एवं शुभ विवाह</p>
+
+              <div class="content-ornament" aria-hidden="true">
+                <span></span><img src="assets/icons/monogram.svg" alt=""><span></span>
+              </div>
+
+              <div class="event-details-cards">
+                <div class="detail-tile">
+                  <div class="detail-icon"><i data-lucide="calendar" aria-hidden="true"></i></div>
+                  <div class="detail-text"><small>Date</small><strong>25 Jan 2027</strong></div>
+                </div>
+                <div class="detail-tile">
+                  <div class="detail-icon"><i data-lucide="clock" aria-hidden="true"></i></div>
+                  <div class="detail-text"><small>Time</small><strong>06:00 PM</strong></div>
+                </div>
+                <div class="detail-tile detail-tile--wide">
+                  <div class="detail-icon"><i data-lucide="map-pin" aria-hidden="true"></i></div>
+                  <div class="detail-text"><small>Venue</small><strong>Govindam Garden, Jodhpur</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PAGE 8: VENUE (GOVINDAM GARDEN, JODHPUR) & BLESSINGS
+         ===================================================================== -->
+    <section id="page-venue" class="invitation-page venue-closing-section" data-page-num="08">
+      <canvas id="closing-petals-canvas" class="ambient-canvas ambient-canvas--petals" aria-hidden="true"></canvas>
+
+      <div class="container">
+        <div class="page-header-meta page-header-meta--light">
+          <span class="page-number">Page 08 &nbsp;•&nbsp; Venue &amp; Blessings</span>
+          <span class="event-hindi-badge" lang="hi">सादर आमंत्रण</span>
+        </div>
+
+        <div class="venue-card reveal-up">
+          <div class="venue-info">
+            <div class="venue-pin-wrap" aria-hidden="true">
+              <span class="pin-pulse"></span>
+              <span class="pin-pulse pin-pulse--delay"></span>
+              <div class="pin-core">
+                <i data-lucide="map-pin"></i>
+              </div>
+            </div>
+
+            <span class="venue-eyebrow">All Functions Venue</span>
+            <h2 class="venue-name">Govindam Garden</h2>
+            <p class="venue-address">Jodhpur, Rajasthan, India</p>
+            <p class="venue-hospitality">
+              All celebrations on 24th &amp; 25th January 2027 will be hosted at Govindam Garden, Jodhpur. We eagerly await your gracious presence and blessings.
+            </p>
+
+            <div class="venue-actions">
+              <a href="https://www.google.com/maps/dir/?api=1&destination=Govindam+Garden+Jodhpur+Rajasthan" target="_blank" rel="noopener noreferrer" class="royal-btn royal-btn--maroon">
+                <span>Get Directions</span>
+                <i data-lucide="navigation" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="venue-map-wrap">
+            <iframe
+              title="Map showing Govindam Garden, Jodhpur"
+              src="https://www.google.com/maps?q=Govindam+Garden+Jodhpur+Rajasthan&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <footer class="closing-signoff reveal-up">
+          <blockquote class="closing-quote">
+            “Your presence will make our celebration even more special. We eagerly await your blessings and love.”
+          </blockquote>
+          <p class="closing-names">Deepika <span>&amp;</span> Dewanshu</p>
+          <p class="closing-date">24th &amp; 25th January 2027 &nbsp;•&nbsp; Govindam Garden, Jodhpur</p>
+          <div class="closing-footer-bar">
+            <button id="replay-envelope-btn" type="button" class="text-link-btn text-link-btn--light">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Replay Royal Welcome</span>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
