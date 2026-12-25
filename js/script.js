@@ -6,8 +6,8 @@ const WEDDING_CONFIG = {
   coupleNames: "Deepika & Dewanshu",
   // Target wedding date & time: Barat Swagat on 25th January 2027 at 6:00 PM IST
   weddingDateISO: "2027-01-25T18:00:00+05:30",
-  // Optional custom MP3 path, e.g. "assets/music/wedding-theme.mp3"
-  musicSrc: ""
+  // Custom MP3 path
+  musicSrc: "assets/music/wedding-theme.mp3"
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -37,40 +37,106 @@ document.addEventListener("DOMContentLoaded", () => {
     let audioCtx = null;
     let masterGain = null;
     let chimeTimer = null;
+    let lfoNode = null;
     let activeNodes = [];
 
     function stopSynth() {
       if (chimeTimer) {
-        clearInterval(chimeTimer);
+        clearTimeout(chimeTimer);
         chimeTimer = null;
       }
       if (masterGain && audioCtx) {
-        masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
       }
       setTimeout(() => {
         activeNodes.forEach((n) => {
           try { n.stop(); } catch (_) {}
         });
+        if (lfoNode) {
+          try { lfoNode.stop(); } catch (_) {}
+          lfoNode = null;
+        }
         activeNodes = [];
       }, 650);
     }
 
-    function playChimeNote(freq) {
-      if (!audioCtx || !masterGain || !isPlaying) return;
+    function playFluteNote(freq, durationSec, volume = 0.1) {
+      if (!audioCtx || !masterGain || !isPlaying || !freq) return;
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
+      const breath = audioCtx.createOscillator();
+      const vib = audioCtx.createOscillator();
+      const vibGain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
       const gain = audioCtx.createGain();
+
+      // Warm Bansuri Flute voice (sine fundamental + soft 2nd harmonic)
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+
+      breath.type = "triangle";
+      breath.frequency.setValueAtTime(freq * 2, now);
+      const breathGain = audioCtx.createGain();
+      breathGain.gain.setValueAtTime(0.14, now);
+
+      // Gentle expressive flute vibrato swelling in smoothly
+      vib.frequency.setValueAtTime(5.2, now);
+      vibGain.gain.setValueAtTime(0, now);
+      vibGain.gain.linearRampToValueAtTime(freq * 0.006, now + Math.min(0.28, durationSec * 0.4));
+      vib.connect(vibGain);
+      vibGain.connect(osc.frequency);
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1450, now);
+      filter.frequency.exponentialRampToValueAtTime(880, now + durationSec);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(volume, now + 0.1);
+      gain.gain.setValueAtTime(volume * 0.88, now + Math.max(0.12, durationSec * 0.72));
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec + 0.18);
+
+      osc.connect(filter);
+      breath.connect(breathGain);
+      breathGain.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+
+      osc.start(now);
+      breath.start(now);
+      vib.start(now);
+      const stopAt = now + durationSec + 0.22;
+      osc.stop(stopAt);
+      breath.stop(stopAt);
+      vib.stop(stopAt);
+    }
+
+    function playAcousticPluck(freq, volume = 0.042, durationSec = 1.9, delayOffset = 0) {
+      if (!audioCtx || !masterGain || !isPlaying || !freq) return;
+      const now = audioCtx.currentTime + delayOffset;
+      const osc = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
       osc.type = "triangle";
       osc.frequency.setValueAtTime(freq, now);
 
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(0.06, now + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1250, now);
+      filter.frequency.exponentialRampToValueAtTime(340, now + durationSec);
 
-      osc.connect(gain);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(volume, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+      osc.connect(filter);
+      filter.connect(gain);
       gain.connect(masterGain);
+
       osc.start(now);
-      osc.stop(now + 2.9);
+      osc.stop(now + durationSec + 0.06);
     }
 
     function startSynth() {
@@ -82,35 +148,120 @@ document.addEventListener("DOMContentLoaded", () => {
 
       masterGain = audioCtx.createGain();
       masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      masterGain.gain.linearRampToValueAtTime(0.28, audioCtx.currentTime + 1.8);
+      masterGain.gain.linearRampToValueAtTime(0.45, audioCtx.currentTime + 1.4);
 
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(620, audioCtx.currentTime);
+      // Palace courtyard stereo reverb / warm echo
+      const delay = audioCtx.createDelay();
+      delay.delayTime.setValueAtTime(0.34, audioCtx.currentTime);
+      const feedback = audioCtx.createGain();
+      feedback.gain.setValueAtTime(0.3, audioCtx.currentTime);
+      const echoFilter = audioCtx.createBiquadFilter();
+      echoFilter.type = "lowpass";
+      echoFilter.frequency.setValueAtTime(1050, audioCtx.currentTime);
 
-      masterGain.connect(filter);
-      filter.connect(audioCtx.destination);
+      masterGain.connect(audioCtx.destination);
+      masterGain.connect(delay);
+      delay.connect(echoFilter);
+      echoFilter.connect(feedback);
+      feedback.connect(delay);
+      echoFilter.connect(audioCtx.destination);
 
-      const droneFreqs = [130.81, 196.0, 261.63];
-      droneFreqs.forEach((freq, idx) => {
+      // Soft D minor tanpura warmth (D3 + A3)
+      const padFreqs = [146.83, 220.0];
+      lfoNode = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      lfoNode.frequency.setValueAtTime(0.2, audioCtx.currentTime);
+      lfoGain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+      lfoNode.connect(lfoGain);
+      lfoNode.start();
+
+      padFreqs.forEach((freq, idx) => {
         const osc = audioCtx.createOscillator();
         const g = audioCtx.createGain();
-        osc.type = idx === 1 ? "sine" : "triangle";
+        osc.type = "sine";
         osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        g.gain.setValueAtTime(idx === 0 ? 0.12 : 0.07, audioCtx.currentTime);
+        g.gain.setValueAtTime(idx === 0 ? 0.048 : 0.028, audioCtx.currentTime);
+        lfoGain.connect(g.gain);
         osc.connect(g);
         g.connect(masterGain);
         osc.start();
         activeNodes.push(osc);
       });
 
-      const ragaNotes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25];
-      let noteIdx = 0;
-      playChimeNote(ragaNotes[0]);
-      chimeTimer = setInterval(() => {
-        noteIdx = (noteIdx + Math.floor(Math.random() * 2) + 1) % ragaNotes.length;
-        playChimeNote(ragaNotes[noteIdx]);
-      }, 2400);
+      // Instrumental Arrangement: "Jashn-e-Bahaaraa" (D minor, Bansuri Flute + Acoustic Arpeggio)
+      const N = {
+        D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, Bb3: 233.08, C4: 261.63,
+        D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, Bb4: 466.16, C5: 523.25, D5: 587.33
+      };
+      const CHORDS = {
+        Dm: [N.D3, N.A3, N.F4],
+        Gm: [N.G3, N.D4, N.Bb3],
+        C:  [N.C4 * 0.5, N.G3, N.E4],
+        F:  [N.F3, N.C4, N.A3],
+        Bb: [N.Bb3 * 0.5, N.F3, N.D4],
+        A:  [N.A3 * 0.5, N.E3, N.A3]
+      };
+
+      // [fluteNote, beats, chordName] (1 beat = 440ms)
+      const BEAT_MS = 440;
+      const score = [
+        // Signature Flute Intro
+        [N.A4, 1, "Dm"], [N.Bb4, 0.5, null], [N.A4, 0.5, null],
+        [N.G4, 1, "Gm"], [N.F4, 1, null],
+        [N.G4, 1, "C"],  [N.A4, 2.5, "Dm"],
+        [N.G4, 0.5, null], [N.F4, 0.5, null], [N.E4, 1, "A"], [N.D4, 2.5, "Dm"],
+
+        // "Kehne ko Jashn-e-Bahaara hai"
+        [N.A4, 0.75, "Dm"], [N.A4, 0.75, null], [N.A4, 1, null],
+        [N.Bb4, 0.75, "Gm"], [N.A4, 0.75, null], [N.G4, 0.75, "C"], [N.F4, 0.75, null],
+        [N.G4, 0.75, "Dm"], [N.A4, 2.5, null],
+
+        // "Ishq yeh dekh ke hairaan hai"
+        [N.A4, 0.75, "Dm"], [N.Bb4, 0.75, null], [N.C5, 1, "C"],
+        [N.Bb4, 0.75, "Bb"], [N.A4, 0.75, null], [N.G4, 0.75, "Gm"], [N.F4, 0.75, null],
+        [N.E4, 0.75, "A"], [N.D4, 2.5, "Dm"],
+
+        // "Phool se khushboo khafa khafa hai gulshan mein"
+        [N.F4, 0.75, "Dm"], [N.G4, 0.75, null], [N.A4, 0.75, null], [N.A4, 0.75, null],
+        [N.Bb4, 0.75, "Gm"], [N.A4, 0.75, null], [N.G4, 0.75, null], [N.F4, 0.75, null],
+        [N.G4, 0.75, "C"], [N.A4, 1, null], [N.C5, 0.75, "F"], [N.Bb4, 0.75, "Gm"], [N.A4, 2, "Dm"],
+
+        // "Chhupa hai koi ranj fiza ki chilman mein"
+        [N.A4, 0.75, "Dm"], [N.Bb4, 0.75, null], [N.A4, 0.75, null], [N.G4, 0.75, "Gm"],
+        [N.F4, 0.75, null], [N.E4, 0.75, "C"], [N.F4, 0.75, null], [N.G4, 0.75, null],
+        [N.F4, 0.75, "Bb"], [N.E4, 0.75, "A"], [N.D4, 2.5, "Dm"],
+
+        // "Saare sehme nazaare hain, soye soye vaqt ke dhaare hain"
+        [N.D5, 1, "Dm"], [N.D5, 0.75, null], [N.C5, 0.75, "C"], [N.Bb4, 0.75, "Bb"],
+        [N.A4, 0.75, null], [N.Bb4, 0.75, "Gm"], [N.A4, 0.75, null], [N.G4, 1.5, "C"],
+        [N.C5, 1, "C"], [N.C5, 0.75, null], [N.Bb4, 0.75, "Bb"], [N.A4, 0.75, "Dm"],
+        [N.G4, 0.75, null], [N.A4, 0.75, "Gm"], [N.G4, 0.75, null], [N.F4, 1.5, "Dm"],
+
+        // "Aur dil mein koi khoyi si baat hai"
+        [N.F4, 0.75, "Bb"], [N.G4, 0.75, null], [N.A4, 0.75, "Dm"],
+        [N.Bb4, 0.75, "Gm"], [N.A4, 0.75, null], [N.G4, 0.75, "C"],
+        [N.F4, 0.75, null], [N.E4, 0.75, "A"], [N.D4, 3.2, "Dm"]
+      ];
+
+      let idx = 0;
+      const stepNote = () => {
+        if (!isPlaying) return;
+        const [note, beats, chordName] = score[idx];
+        const durSec = (beats * BEAT_MS) / 1000;
+
+        playFluteNote(note, durSec * 0.94, 0.11);
+
+        if (chordName && CHORDS[chordName]) {
+          CHORDS[chordName].forEach((cFreq, cIdx) => {
+            playAcousticPluck(cFreq, 0.032, 1.7, cIdx * 0.09);
+          });
+        }
+
+        idx = (idx + 1) % score.length;
+        chimeTimer = setTimeout(stepNote, beats * BEAT_MS);
+      };
+
+      stepNote();
     }
 
     function updateUI() {

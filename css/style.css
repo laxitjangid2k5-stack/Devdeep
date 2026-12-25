@@ -1596,6 +1596,8 @@ a {
 
 .venue-map-wrap { min-height: 290px; }
 
+.venue-print-img { display: none; }
+
 .venue-map-wrap iframe {
   width: 100%;
   height: 100%;
@@ -1730,5 +1732,91 @@ a {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   PRINT / PDF EXPORT STYLES (A4 PORTRAIT ROYAL CARD DECK)
+   ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body {
+    height: auto !important;
+    overflow: visible !important;
+    scroll-snap-type: none !important;
+  }
+
+  body::before,
+  #envelope-overlay,
+  #main-header,
+  #page-rail,
+  .scroll-progress,
+  .ambient-canvas,
+  .scroll-cue,
+  .cover-countdown,
+  .cover-celebration,
+  .closing-footer-bar {
+    display: none !important;
+  }
+
+  .hero-reveal,
+  .hero-arch-frame,
+  .reveal-up,
+  .event-anim-scale,
+  .event-anim-clip,
+  .event-anim-slide-right,
+  .event-anim-slide-left,
+  .event-anim-fade {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .invitation-page {
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    padding: 12mm 14mm !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+    overflow: hidden !important;
+  }
+
+  .invitation-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .hero-arch-frame {
+    max-width: 280px !important;
+  }
+
+  .arch-photo-frame {
+    max-width: 310px !important;
+  }
+
+  .venue-map-wrap iframe {
+    display: none !important;
+  }
+
+  .venue-print-img {
+    display: block !important;
+    width: 100%;
+    height: 245px;
+    object-fit: cover;
   }
 }
